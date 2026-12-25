@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: #70B82D;
+  --accent-text: #589620;
+  --accent-soft: rgba(112, 184, 45, 0.12);
+  --accent-fg: #FFFFFF;
+  --page-bg: #FDFDFD;
+  --page-glow: rgba(112, 184, 45, 0.09);
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+  body {
+    background-color: var(--page-bg);
+    color: #24363F;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 0.55s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Hide scrollbars on compact touch carousels/docks while keeping swipe smooth */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Lock text selection & show grabbing cursor across entire page while orbiting 3D car */
+body.is-orbiting,
+body.is-orbiting * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  cursor: grabbing !important;
+}
+
+/* Dynamic paint-synced selection color */
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--page-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(36, 54, 63, 0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(36, 54, 63, 0.4);
+}
+
+/* Smooth theme color utility transitions */
+.theme-accent-bg {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.theme-accent-text {
+  color: var(--accent-text);
+  transition: color 0.4s ease;
+}
+
+.theme-accent-border {
+  border-color: var(--accent);
+  transition: border-color 0.4s ease;
+}
+
+.theme-accent-dot {
+  background-color: var(--accent);
+  transition: background-color 0.4s ease;
+}
+
+/* Blur & Unblur Animation Helper */
+.text-blur-in {
+  filter: blur(40px);
+  opacity: 0;
+  transition: filter 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.text-blur-in.active {
+  filter: blur(0px);
+  opacity: 1;
+}
+
+/* Technical HUD Lines & Clip Paths */
+.border-grid {
+  border-color: rgba(36, 54, 63, 0.24);
+}
+
+.bg-canvas {
+  background-color: var(--page-bg);
+}
+
+/* Fixed Canvas Container */
+.car-overlay-clip {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Keyframe animations */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
